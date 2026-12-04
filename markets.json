@@ -1,0 +1,44 @@
+[
+  {
+    "id": "solana",
+    "name": "Solana",
+    "symbol": "sol",
+    "current_price": 63.21,
+    "last_updated": "2026-12-04T18:29:58.000Z"
+  },
+  {
+    "id": "jupiter-exchange-solana",
+    "name": "Jupiter",
+    "symbol": "jup",
+    "current_price": 0.220694,
+    "last_updated": "2026-12-04T18:29:58.000Z"
+  },
+  {
+    "id": "raydium",
+    "name": "Raydium",
+    "symbol": "ray",
+    "current_price": 1.22,
+    "last_updated": "2026-12-04T18:29:58.000Z"
+  },
+  {
+    "id": "jito-governance-token",
+    "name": "Jito",
+    "symbol": "jto",
+    "current_price": 0.185724,
+    "last_updated": "2026-12-04T18:29:58.000Z"
+  },
+  {
+    "id": "marinade",
+    "name": "Marinade",
+    "symbol": "mnde",
+    "current_price": 0.01766948,
+    "last_updated": "2026-12-04T18:29:58.000Z"
+  },
+  {
+    "id": "drift-protocol",
+    "name": "Drift Protocol",
+    "symbol": "drift",
+    "current_price": 0.00854319,
+    "last_updated": "2026-12-04T18:29:58.000Z"
+  }
+]
