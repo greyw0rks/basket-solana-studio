@@ -23,6 +23,13 @@ function choose(ids){equal(ids);save();render();trade?.invalidate();trade?.rende
 const themes=[['Solana infrastructure',['solana','jito-governance-token','render-token']],['Trading venues',['jupiter-exchange-solana','raydium','drift-protocol']],['AI economy · research',['render-token','nvidia-xstock']]];
 for(const [name,ids] of themes){if(ids.every(id=>catalog.has(id))){const b=node('button',name);b.onclick=()=>choose(ids);el('themes').append(b)}}
 function render(){
+ el('assetCount').textContent=rows.length;el('themeCount').textContent=el('themes').children.length;
+ el('classCount').textContent=new Set(rows.map(a=>a.asset_class)).size;
+ for(const button of el('themes').children){
+  const ids=themes.find(([name])=>name===button.textContent)?.[1]||[];
+  button.setAttribute('aria-pressed',String(ids.length===Object.keys(draft.weights).length&&ids.every(id=>id in draft.weights)));
+  button.setAttribute('aria-label',button.textContent);button.dataset.symbols=ids.map(id=>catalog.get(id).symbol.toUpperCase()).join('  ·  ');
+ }
  el('cards').replaceChildren();el('weights').replaceChildren();
  for(const a of rows){
  const active=a.id in draft.weights,b=node('button','','asset'+(active?' selected':''));b.setAttribute('aria-pressed',active);
@@ -37,6 +44,10 @@ function render(){
  }summary();
 }
 function summary(){
+ el('selectedCount').textContent=Object.keys(draft.weights).length;
+ el('goalTitle').textContent=draft.goal||'Investment goal';
+ el('goalTarget').textContent=draft.target>0?money(draft.target):'—';
+ el('goalMonthly').textContent=draft.monthly>0?money(draft.monthly):'—';
  const selected=legs(),total=selected.reduce((s,x)=>s+x.weight,0);
  el('sum').textContent=selected.length?'Allocation '+total+'%'+(valid()?'':' · Enter positive whole percentages totaling 100%.'):'Select assets to start your basket.';
  el('plan').textContent=draft.target>0&&draft.monthly>0?'Starting from zero, '+Math.ceil(draft.target/draft.monthly)+' monthly contributions reach '+money(draft.target)+' at zero growth.':'Set a target and monthly contribution to calculate a zero-growth plan.';
@@ -58,3 +69,19 @@ function summary(){
 el('status').textContent=rows.length?'Oldest market quote · '+new Date(Math.min(...rows.map(a=>Date.parse(a.last_updated)))).toLocaleString():'Market data unavailable.';
 render();trade=startTrading({draft,catalog,legs,valid,node,money});
 import {showSharedReceipt} from './verify.js'; showSharedReceipt(catalog,node,money);
+
+const sol=catalog.get('solana');
+if(sol){
+ el('solPrice').textContent=money(sol.current_price);
+ const points=sol.history.map(([,v])=>v),canvas=el('spark'),ctx=canvas.getContext('2d');
+ canvas.width=400;canvas.height=116;const lo=Math.min(...points),hi=Math.max(...points);
+ ctx.strokeStyle='#4d376b';ctx.lineWidth=3;ctx.beginPath();points.forEach((v,i)=>{const x=3+i*394/(points.length-1),y=106-(v-lo)*96/(hi-lo||1);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ el('sparkRange').textContent=sol.history[0][0]+' — '+sol.history.at(-1)[0];
+}
+const tracked=[...document.querySelectorAll('.stream section[id]:not([hidden])')];
+function highlight(){
+ const current=tracked.filter(s=>s.getBoundingClientRect().top<150).at(-1)||tracked[0];
+ for(const a of document.querySelectorAll('.tabs a,.rail nav a'))a.toggleAttribute('data-current',a.hash==='#'+current.id);
+}
+addEventListener('scroll',highlight,{passive:true});highlight();
+
