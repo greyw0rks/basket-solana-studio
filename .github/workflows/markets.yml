@@ -4,7 +4,7 @@ on:
     - cron: '17,47 * * * *'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency: basket-pages
@@ -17,9 +17,8 @@ jobs:
       - run: python refresh.py
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
-      - run: mkdir public && cp index.html style.css app.js markets.json public/
+      - run: mkdir public && cp index.html style.css studio.js art.js trade.js receipt.js portfolio.js verify.js solana.min.js solana.LICENSE markets.json coingecko.svg public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - uses: actions/deploy-pages@v4
-
